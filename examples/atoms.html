@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomic Design - Atoms</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .custom-button {
+            @apply px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200;
+        }
+        .custom-input {
+            @apply px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+        }
+        .custom-card {
+            @apply bg-white rounded-lg shadow-md p-6 border border-gray-200;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">Atomic Design - Atoms</h1>
+        
+        <!-- Custom Button (Flutter: CustomButton) -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Custom Button</h2>
+            <div class="space-y-4">
+                <button class="custom-button">Primary Button</button>
+                <button class="custom-button bg-green-500 hover:bg-green-600">Success Button</button>
+                <button class="custom-button bg-red-500 hover:bg-red-600">Danger Button</button>
+            </div>
+            
+            <!-- Flutter Equivalent -->
+            <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                <h3 class="font-semibold text-sm text-gray-700 mb-2">Flutter Equivalent:</h3>
+                <pre class="text-xs text-gray-600"><code>class CustomButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+  final ButtonStyle? style;
+  
+  const CustomButton({
+    super.key,
+    required this.text,
+    this.onPressed,
+    this.style,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: style,
+      child: Text(text),
+    );
+  }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Custom Input (Flutter: TextField) -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Custom Input</h2>
+            <div class="space-y-4">
+                <input type="text" class="custom-input w-64" placeholder="Enter text...">
+                <input type="email" class="custom-input w-64" placeholder="Enter email...">
+                <input type="password" class="custom-input w-64" placeholder="Enter password...">
+            </div>
+            
+            <!-- Flutter Equivalent -->
+            <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                <h3 class="font-semibold text-sm text-gray-700 mb-2">Flutter Equivalent:</h3>
+                <pre class="text-xs text-gray-600"><code>TextField(
+  decoration: InputDecoration(
+    hintText: 'Enter text...',
+    border: OutlineInputBorder(),
+    focusedBorder: OutlineInputBorder(
+      borderSide: BorderSide(color: Colors.blue, width: 2),
+    ),
+  ),
+)</code></pre>
+            </div>
+        </section>
+
+        <!-- Custom Card (Flutter: Card) -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Custom Card</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="custom-card">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Card Title</h3>
+                    <p class="text-gray-600">This is a simple card component with some content.</p>
+                </div>
+                <div class="custom-card">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Another Card</h3>
+                    <p class="text-gray-600">Cards can contain any type of content and are reusable.</p>
+                </div>
+            </div>
+            
+            <!-- Flutter Equivalent -->
+            <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                <h3 class="font-semibold text-sm text-gray-700 mb-2">Flutter Equivalent:</h3>
+                <pre class="text-xs text-gray-600"><code>class Card extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+  final Color? backgroundColor;
+  
+  const Card({
+    super.key,
+    required this.child,
+    this.padding,
+    this.backgroundColor,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: padding ?? const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: backgroundColor ?? Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Icon Component (Flutter: Icon) -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Icon Component</h2>
+            <div class="flex space-x-4">
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-blue-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                        <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>View</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-green-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>Success</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6 text-red-500" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>Error</span>
+                </div>
+            </div>
+            
+            <!-- Flutter Equivalent -->
+            <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                <h3 class="font-semibold text-sm text-gray-700 mb-2">Flutter Equivalent:</h3>
+                <pre class="text-xs text-gray-600"><code>Row(
+  children: [
+    Icon(Icons.visibility, color: Colors.blue),
+    SizedBox(width: 8),
+    Text('View'),
+  ],
+)</code></pre>
+            </div>
+        </section>
+    </div>
+</body>
+</html> 

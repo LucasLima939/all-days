@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flutter Development Examples - Atomic Design & TDD</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .example-card {
+            @apply bg-white rounded-lg shadow-md p-6 border border-gray-200 hover:shadow-lg transition-shadow duration-200;
+        }
+        .example-link {
+            @apply text-blue-600 hover:text-blue-800 font-semibold;
+        }
+        .methodology-badge {
+            @apply inline-block px-2 py-1 rounded-full text-xs font-semibold mr-2;
+        }
+        .badge-tdd { @apply bg-red-100 text-red-800; }
+        .badge-atomic { @apply bg-blue-100 text-blue-800; }
+        .badge-html { @apply bg-green-100 text-green-800; }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-6xl mx-auto">
+        <header class="text-center mb-12">
+            <h1 class="text-4xl font-bold text-gray-900 mb-4">Flutter Development Examples</h1>
+            <p class="text-xl text-gray-600 mb-6">Following TDD Methodology and Atomic Design Principles</p>
+            <div class="flex justify-center space-x-4">
+                <span class="methodology-badge badge-tdd">TDD</span>
+                <span class="methodology-badge badge-atomic">Atomic Design</span>
+                <span class="methodology-badge badge-html">HTML Examples</span>
+            </div>
+        </header>
+
+        <!-- Overview Section -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Overview</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="example-card">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">TDD Methodology</h3>
+                    <p class="text-gray-600 mb-4">Test-Driven Development follows the Red-Green-Refactor cycle to ensure code quality and maintainability.</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Write failing tests first</li>
+                        <li>• Implement minimal code to pass</li>
+                        <li>• Refactor while keeping tests green</li>
+                    </ul>
+                </div>
+                <div class="example-card">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Atomic Design</h3>
+                    <p class="text-gray-600 mb-4">Component-based architecture that builds complex interfaces from simple, reusable building blocks.</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Atoms: Basic building blocks</li>
+                        <li>• Molecules: Simple combinations</li>
+                        <li>• Organisms: Complex components</li>
+                    </ul>
+                </div>
+                <div class="example-card">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Cross-Platform</h3>
+                    <p class="text-gray-600 mb-4">Examples show how Flutter components translate to web equivalents, enabling cross-platform development.</p>
+                    <ul class="text-sm text-gray-600 space-y-1">
+                        <li>• Flutter widget examples</li>
+                        <li>• HTML/CSS equivalents</li>
+                        <li>• Testing strategies</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Examples Navigation -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Examples</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Atoms -->
+                <div class="example-card">
+                    <div class="flex items-center mb-3">
+                        <span class="methodology-badge badge-atomic">Atoms</span>
+                        <span class="methodology-badge badge-html">HTML</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Atomic Components</h3>
+                    <p class="text-gray-600 mb-4">Basic building blocks like buttons, inputs, cards, and icons with their Flutter and HTML equivalents.</p>
+                    <a href="atoms.html" class="example-link">View Atoms Examples →</a>
+                </div>
+
+                <!-- Molecules -->
+                <div class="example-card">
+                    <div class="flex items-center mb-3">
+                        <span class="methodology-badge badge-atomic">Molecules</span>
+                        <span class="methodology-badge badge-html">HTML</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Component Combinations</h3>
+                    <p class="text-gray-600 mb-4">Simple combinations of atoms like search bars, form fields, user cards, and navigation items.</p>
+                    <a href="molecules.html" class="example-link">View Molecules Examples →</a>
+                </div>
+
+                <!-- Organisms -->
+                <div class="example-card">
+                    <div class="flex items-center mb-3">
+                        <span class="methodology-badge badge-atomic">Organisms</span>
+                        <span class="methodology-badge badge-html">HTML</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Complex Components</h3>
+                    <p class="text-gray-600 mb-4">Complex UI components like headers, user lists, registration forms, and product grids.</p>
+                    <a href="organisms.html" class="example-link">View Organisms Examples →</a>
+                </div>
+
+                <!-- TDD Examples -->
+                <div class="example-card">
+                    <div class="flex items-center mb-3">
+                        <span class="methodology-badge badge-tdd">TDD</span>
+                        <span class="methodology-badge badge-html">Testing</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">TDD Methodology</h3>
+                    <p class="text-gray-600 mb-4">Complete TDD examples showing Red-Green-Refactor cycles for both Flutter and web components.</p>
+                    <a href="tdd_examples.html" class="example-link">View TDD Examples →</a>
+                </div>
+
+                <!-- Home Screen -->
+                <div class="example-card">
+                    <div class="flex items-center mb-3">
+                        <span class="methodology-badge badge-atomic">Screen</span>
+                        <span class="methodology-badge badge-html">HTML</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Complete Screen</h3>
+                    <p class="text-gray-600 mb-4">A complete home screen example showing how all components work together in a real application.</p>
+                    <a href="home_screen.html" class="example-link">View Home Screen →</a>
+                </div>
+
+                <!-- Cursor Rules -->
+                <div class="example-card">
+                    <div class="flex items-center mb-3">
+                        <span class="methodology-badge badge-tdd">Rules</span>
+                        <span class="methodology-badge badge-atomic">Guide</span>
+                    </div>
+                    <h3 class="text-lg font-semibold text-gray-800 mb-2">Cursor Rules</h3>
+                    <p class="text-gray-600 mb-4">Comprehensive development guidelines for Flutter projects following TDD and Atomic Design principles.</p>
+                    <a href="../.cursorrules" class="example-link">View Cursor Rules →</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Development Workflow -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Development Workflow</h2>
+            <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">1</div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Write Test</h3>
+                        <p class="text-sm text-gray-600">Start with a failing test that describes the desired behavior</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-green-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">2</div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Implement</h3>
+                        <p class="text-sm text-gray-600">Write minimal code to make the test pass</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-purple-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">3</div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Refactor</h3>
+                        <p class="text-sm text-gray-600">Improve code while keeping tests green</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-12 h-12 bg-orange-500 text-white rounded-full flex items-center justify-center mx-auto mb-3 font-bold">4</div>
+                        <h3 class="font-semibold text-gray-800 mb-2">Repeat</h3>
+                        <p class="text-sm text-gray-600">Continue the cycle for new features</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Project Structure -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Project Structure</h2>
+            <div class="bg-white rounded-lg shadow-md p-6 border border-gray-200">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Flutter Structure</h3>
+                        <pre class="text-sm text-gray-600 bg-gray-50 p-4 rounded-lg overflow-x-auto"><code>lib/
+├── core/
+│   ├── constants/
+│   ├── errors/
+│   └── utils/
+├── data/
+│   ├── datasources/
+│   ├── models/
+│   └── repositories/
+├── domain/
+│   ├── entities/
+│   ├── repositories/
+│   └── usecases/
+├── presentation/
+│   ├── atoms/
+│   ├── molecules/
+│   ├── organisms/
+│   └── screens/
+└── test/
+    ├── unit/
+    ├── widget/
+    └── integration/</code></pre>
+                    </div>
+                    <div>
+                        <h3 class="text-lg font-semibold text-gray-800 mb-3">Web Structure</h3>
+                        <pre class="text-sm text-gray-600 bg-gray-50 p-4 rounded-lg overflow-x-auto"><code>src/
+├── components/
+│   ├── atoms/
+│   ├── molecules/
+│   └── organisms/
+├── pages/
+├── hooks/
+├── utils/
+└── __tests__/
+    ├── components/
+    ├── pages/
+    └── utils/</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Best Practices -->
+        <section class="mb-12">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Best Practices</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="example-card">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Flutter Development</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Follow Dart style guide and use meaningful names</li>
+                        <li>• Keep functions under 20 lines</li>
+                        <li>• Use const constructors when possible</li>
+                        <li>• Prefer composition over inheritance</li>
+                        <li>• Maintain 80%+ code coverage</li>
+                        <li>• Use proper widget keys for testing</li>
+                        <li>• Implement accessibility features</li>
+                    </ul>
+                </div>
+                <div class="example-card">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-3">Web Development</h3>
+                    <ul class="text-sm text-gray-600 space-y-2">
+                        <li>• Use semantic HTML elements</li>
+                        <li>• Implement responsive design</li>
+                        <li>• Follow accessibility guidelines (WCAG)</li>
+                        <li>• Use CSS custom properties for theming</li>
+                        <li>• Optimize for performance</li>
+                        <li>• Test across different browsers</li>
+                        <li>• Use modern CSS features (Grid, Flexbox)</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="text-center text-gray-600 border-t border-gray-200 pt-8">
+            <p>This collection demonstrates how to build Flutter applications following TDD methodology and Atomic Design principles, with corresponding web examples for cross-platform development.</p>
+            <p class="mt-2 text-sm">Use these examples as a reference for building maintainable, testable, and scalable applications.</p>
+        </footer>
+    </div>
+</body>
+</html> 

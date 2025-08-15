@@ -1,0 +1,668 @@
+# Flutter Development Cursor Rules
+# Following TDD Methodology and Atomic Design Principles
+
+## Project Structure and Architecture
+
+### Atomic Design Hierarchy
+- **Atoms**: Basic building blocks (buttons, inputs, text, icons)
+- **Molecules**: Simple combinations of atoms (search bars, form fields)
+- **Organisms**: Complex UI components (headers, forms, lists)
+- **Templates**: Page layouts and wireframes
+- **Screens**: Complete pages with real content
+
+### Directory Structure
+```
+lib/
+├── core/
+│   ├── constants/
+│   ├── errors/
+│   ├── network/
+│   └── utils/
+├── data/
+│   ├── datasources/
+│   ├── models/
+│   └── repositories/
+├── domain/
+│   ├── entities/
+│   ├── repositories/
+│   └── usecases/
+├── presentation/
+│   ├── atoms/
+│   ├── molecules/
+│   ├── organisms/
+│   ├── screens/
+│   └── widgets/
+└── test/
+    ├── unit/
+    ├── widget/
+    └── integration/
+```
+
+## TDD (Test-Driven Development) Methodology
+
+### Test-First Approach
+1. **Write failing test first** - Red phase
+2. **Write minimal code to pass** - Green phase  
+3. **Refactor while keeping tests green** - Refactor phase
+
+### Test Structure
+```dart
+// Example test structure
+group('FeatureName', () {
+  group('when condition', () {
+    test('should expected behavior', () {
+      // Arrange
+      // Act
+      // Assert
+    });
+  });
+});
+```
+
+### Testing Guidelines
+- Write unit tests for all business logic
+- Write widget tests for all UI components
+- Write integration tests for user flows
+- Maintain 80%+ code coverage
+- Use meaningful test descriptions
+- Mock external dependencies
+
+## Flutter Development Standards
+
+### Code Style
+- Follow Dart style guide
+- Use meaningful variable and function names
+- Keep functions under 20 lines
+- Use const constructors when possible
+- Prefer composition over inheritance
+
+### State Management
+- Use Provider/Riverpod for simple state
+- Use Bloc/Cubit for complex state
+- Keep state management close to where it's used
+- Separate business logic from UI logic
+
+### Widget Guidelines
+- Make widgets reusable and composable
+- Use StatelessWidget when possible
+- Extract complex widgets into separate files
+- Use proper widget keys for testing
+
+## Atomic Design Implementation
+
+### Atoms (Basic Components)
+```dart
+// atoms/custom_button.dart
+class CustomButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+  final ButtonStyle? style;
+  
+  const CustomButton({
+    super.key,
+    required this.text,
+    this.onPressed,
+    this.style,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      style: style,
+      child: Text(text),
+    );
+  }
+}
+```
+
+### Molecules (Component Combinations)
+```dart
+// molecules/search_bar.dart
+class SearchBar extends StatelessWidget {
+  final TextEditingController controller;
+  final Function(String) onSearch;
+  
+  const SearchBar({
+    super.key,
+    required this.controller,
+    required this.onSearch,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: controller,
+            decoration: const InputDecoration(
+              hintText: 'Search...',
+              prefixIcon: Icon(Icons.search),
+            ),
+          ),
+        ),
+        CustomButton(
+          text: 'Search',
+          onPressed: () => onSearch(controller.text),
+        ),
+      ],
+    );
+  }
+}
+```
+
+### Organisms (Complex Components)
+```dart
+// organisms/user_list.dart
+class UserList extends StatelessWidget {
+  final List<User> users;
+  final Function(User) onUserTap;
+  final VoidCallback onRefresh;
+  
+  const UserList({
+    super.key,
+    required this.users,
+    required this.onUserTap,
+    required this.onRefresh,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return RefreshIndicator(
+      onRefresh: () async => onRefresh(),
+      child: ListView.builder(
+        itemCount: users.length,
+        itemBuilder: (context, index) {
+          return UserListItem(
+            user: users[index],
+            onTap: () => onUserTap(users[index]),
+          );
+        },
+      ),
+    );
+  }
+}
+```
+
+## HTML Examples Integration
+
+### Web Component Structure
+When creating components that might have web equivalents:
+
+```dart
+// Example: Card component with HTML equivalent
+class Card extends StatelessWidget {
+  final Widget child;
+  final EdgeInsetsGeometry? padding;
+  final Color? backgroundColor;
+  
+  const Card({
+    super.key,
+    required this.child,
+    this.padding,
+    this.backgroundColor,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: padding ?? const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: backgroundColor ?? Colors.white,
+        borderRadius: BorderRadius.circular(8),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.1),
+            blurRadius: 4,
+            offset: const Offset(0, 2),
+          ),
+        ],
+      ),
+      child: child,
+    );
+  }
+}
+
+/*
+HTML Equivalent:
+<div class="card">
+  <div class="card-content">
+    <!-- Content here -->
+  </div>
+</div>
+
+CSS:
+.card {
+  padding: 16px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+*/
+```
+
+## Development Workflow
+
+### Feature Development Process
+1. **Create feature branch** from main
+2. **Write tests first** (TDD approach)
+3. **Implement feature** following Atomic Design
+4. **Write widget tests** for UI components
+5. **Run all tests** and ensure they pass
+6. **Create pull request** with proper description
+7. **Code review** and address feedback
+8. **Merge to main** after approval
+
+### File Naming Conventions
+- Use snake_case for file names
+- Use PascalCase for class names
+- Use camelCase for variables and functions
+- Prefix test files with `test_`
+- Use descriptive names that indicate purpose
+
+### Import Organization
+```dart
+// Dart imports
+import 'dart:async';
+import 'dart:io';
+
+// Flutter imports
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+// Third-party imports
+import 'package:provider/provider.dart';
+import 'package:http/http.dart' as http;
+
+// Local imports
+import '../core/constants/app_constants.dart';
+import '../domain/entities/user.dart';
+```
+
+## Performance Guidelines
+
+### Widget Optimization
+- Use const constructors
+- Implement shouldRebuild in StatefulWidget
+- Use ListView.builder for large lists
+- Avoid unnecessary rebuilds
+- Use RepaintBoundary for complex animations
+
+### Memory Management
+- Dispose controllers and streams
+- Use weak references when appropriate
+- Avoid memory leaks in animations
+- Profile app regularly
+
+## Accessibility
+
+### Accessibility Guidelines
+- Provide semantic labels
+- Use proper contrast ratios
+- Support screen readers
+- Implement keyboard navigation
+- Test with accessibility tools
+
+```dart
+// Example accessible widget
+class AccessibleButton extends StatelessWidget {
+  final String label;
+  final VoidCallback onPressed;
+  
+  const AccessibleButton({
+    super.key,
+    required this.label,
+    required this.onPressed,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      label: label,
+      button: true,
+      child: ElevatedButton(
+        onPressed: onPressed,
+        child: Text(label),
+      ),
+    );
+  }
+}
+```
+
+## Error Handling
+
+### Error Handling Strategy
+- Use Result/Either pattern for error handling
+- Provide meaningful error messages
+- Log errors appropriately
+- Handle network errors gracefully
+- Show user-friendly error UI
+
+```dart
+// Example error handling
+class Result<T> {
+  final T? data;
+  final String? error;
+  
+  const Result.success(this.data) : error = null;
+  const Result.failure(this.error) : data = null;
+  
+  bool get isSuccess => error == null;
+  bool get isFailure => error != null;
+}
+```
+
+## Documentation
+
+### Code Documentation
+- Document public APIs
+- Use meaningful comments
+- Include usage examples
+- Document complex business logic
+- Keep documentation up to date
+
+```dart
+/// A custom button widget that follows Material Design guidelines.
+/// 
+/// This widget provides a consistent button appearance across the app
+/// and supports various customization options.
+/// 
+/// Example usage:
+/// ```dart
+/// CustomButton(
+///   text: 'Submit',
+///   onPressed: () => print('Button pressed'),
+/// )
+/// ```
+class CustomButton extends StatelessWidget {
+  // Implementation...
+}
+```
+
+## Security Guidelines
+
+### Security Best Practices
+- Validate all user inputs
+- Sanitize data before display
+- Use secure storage for sensitive data
+- Implement proper authentication
+- Follow OWASP guidelines
+
+## Continuous Integration
+
+### CI/CD Requirements
+- All tests must pass
+- Code coverage minimum 80%
+- No linting errors
+- Performance benchmarks met
+- Security scans passed
+
+## Code Review Checklist
+
+### Review Criteria
+- [ ] Follows TDD methodology
+- [ ] Implements Atomic Design principles
+- [ ] Includes appropriate tests
+- [ ] Follows naming conventions
+- [ ] Handles errors properly
+- [ ] Is accessible
+- [ ] Performs well
+- [ ] Is documented
+- [ ] Follows security guidelines
+
+## Common Patterns
+
+### Repository Pattern
+```dart
+abstract class UserRepository {
+  Future<Result<List<User>>> getUsers();
+  Future<Result<User>> getUserById(String id);
+  Future<Result<void>> saveUser(User user);
+}
+
+class UserRepositoryImpl implements UserRepository {
+  final UserDataSource dataSource;
+  
+  UserRepositoryImpl(this.dataSource);
+  
+  @override
+  Future<Result<List<User>>> getUsers() async {
+    try {
+      final users = await dataSource.getUsers();
+      return Result.success(users);
+    } catch (e) {
+      return Result.failure(e.toString());
+    }
+  }
+}
+```
+
+### Use Case Pattern
+```dart
+class GetUsersUseCase {
+  final UserRepository repository;
+  
+  GetUsersUseCase(this.repository);
+  
+  Future<Result<List<User>>> execute() {
+    return repository.getUsers();
+  }
+}
+```
+
+## Analysis Options and Linting Rules
+
+### Project Analysis Configuration
+The project uses `analysis_options.yaml` with `package:flutter_lints/flutter.yaml` as the base configuration. All code must follow these strict linting rules.
+
+### Critical Linting Rules (Errors)
+- **missing_required_param**: Missing required parameters are treated as errors
+- **invalid_annotation_target**: Ignored for generated code compatibility
+
+### Important Linting Rules (Warnings)
+- **prefer_const_constructors**: Always use `const` constructors when possible
+- **prefer_const_declarations**: Use `const` for immutable variables
+- **prefer_const_constructors_in_immutables**: Use `const` in immutable widgets
+- **prefer_const_literals_to_create_immutables**: Use `const` for immutable collections
+- **avoid_redundant_argument_values**: Don't pass default values explicitly
+- **avoid_unnecessary_containers**: Use `SizedBox` instead of `Container` for sizing
+- **use_decorated_box**: Use `DecoratedBox` instead of `Container` with only decoration
+- **sized_box_for_whitespace**: Use `SizedBox` for adding whitespace
+- **use_key_in_widget_constructors**: Always provide keys for widget constructors
+- **sort_child_properties_last**: Keep `child` property as the last property
+- **avoid_print**: Use proper logging instead of `print` statements
+- **avoid_empty_else**: Don't use empty else blocks
+- **avoid_relative_lib_imports**: Use absolute imports for lib directory
+- **avoid_returning_null_for_future**: Don't return null for Future types
+- **avoid_slow_async_io**: Avoid slow async I/O operations
+- **avoid_type_to_string**: Don't use `.toString()` on types
+- **avoid_types_as_parameter_names**: Don't use type names as parameter names
+- **avoid_unused_constructor_parameters**: Remove unused constructor parameters
+- **avoid_web_libraries_in_flutter**: Don't use web-specific libraries in Flutter
+- **cancel_subscriptions**: Always cancel stream subscriptions
+- **close_sinks**: Always close sinks
+- **control_flow_in_finally**: Don't use control flow in finally blocks
+- **empty_statements**: Don't use empty statements
+- **hash_and_equals**: Override both hashCode and equals together
+- **invariant_booleans**: Don't use invariant boolean expressions
+- **iterable_contains_unrelated_type**: Don't check for unrelated types in iterables
+- **list_remove_unrelated_type**: Don't remove unrelated types from lists
+- **literal_only_boolean_expressions**: Don't use literal-only boolean expressions
+- **no_adjacent_strings_in_list**: Use string interpolation instead of adjacent strings
+- **no_duplicate_case_values**: Don't use duplicate case values in switch statements
+- **prefer_is_empty**: Use `isEmpty` instead of `length == 0`
+- **prefer_is_not_empty**: Use `isNotEmpty` instead of `length > 0`
+- **prefer_iterable_whereType**: Use `whereType` instead of `where` with type checks
+- **prefer_typing_uninitialized_variables**: Always type uninitialized variables
+- **recursive_getters**: Don't use recursive getters
+- **slash_for_doc_comments**: Use `///` for documentation comments
+- **test_types_in_equals**: Test types in equals methods
+- **throw_in_finally**: Don't throw exceptions in finally blocks
+- **unnecessary_statements**: Remove unnecessary statements
+- **unrelated_type_equality_checks**: Don't compare unrelated types
+- **use_rethrow_when_possible**: Use `rethrow` instead of `throw e`
+- **valid_regexps**: Use valid regular expressions
+
+### Code Style Rules
+- **always_declare_return_types**: Always declare return types
+- **annotate_overrides**: Always annotate overridden methods
+- **annotate_redeclares**: Always annotate redeclared members
+- **avoid_annotating_with_dynamic**: Avoid using `dynamic` type
+- **avoid_bool_literals_in_conditional_expressions**: Don't use bool literals in conditionals
+- **avoid_catching_errors**: Don't catch generic errors
+- **avoid_double_and_int_checks**: Don't check for both double and int
+- **avoid_dynamic_calls**: Avoid dynamic method calls
+- **avoid_equals_and_hash_code_on_mutable_classes**: Don't override equals/hashCode on mutable classes
+- **avoid_escaping_inner_quotes**: Avoid escaping inner quotes
+- **avoid_field_initializers_in_const_classes**: Don't use field initializers in const classes
+- **avoid_function_literals_in_foreach_calls**: Don't use function literals in forEach
+- **avoid_futureor_void**: Don't use `FutureOr<void>`
+- **avoid_implementing_value_types**: Don't implement value types
+- **avoid_init_to_null**: Don't initialize variables to null
+- **avoid_js_rounded_ints**: Don't use JS rounded integers
+- **avoid_multiple_declarations_per_line**: Don't declare multiple variables per line
+- **avoid_null_checks_in_equality_operators**: Don't use null checks in equality operators
+- **avoid_positional_boolean_parameters**: Use named boolean parameters
+- **avoid_private_typedef_functions**: Don't use private typedef functions
+- **avoid_renaming_method_parameters**: Don't rename method parameters
+- **avoid_return_types_on_setters**: Don't specify return types on setters
+- **avoid_returning_null_for_void**: Don't return null for void functions
+- **avoid_returning_this**: Don't return `this` from methods
+- **avoid_setters_without_getters**: Don't create setters without getters
+- **avoid_shadowing_type_parameters**: Don't shadow type parameters
+- **avoid_single_cascade_in_expression_statements**: Don't use single cascades
+- **avoid_void_async**: Don't use `void` with async functions
+- **await_only_futures**: Only await Future objects
+- **camel_case_extensions**: Use camelCase for extensions
+- **camel_case_types**: Use camelCase for types
+- **cast_nullable_to_non_nullable**: Cast nullable to non-nullable when safe
+- **collection_methods_unrelated_type**: Don't use collection methods with unrelated types
+- **comment_references**: Reference existing elements in comments
+- **conditional_uri_does_not_exist**: Check if URIs exist conditionally
+- **constant_identifier_names**: Use constant identifier names
+- **curly_braces_in_flow_control_structures**: Use curly braces in flow control
+- **dangling_library_doc_comments**: Don't use dangling library doc comments
+- **depend_on_referenced_packages**: Depend on referenced packages
+- **deprecated_consistency**: Use deprecated consistently
+- **deprecated_member_use_from_same_package**: Don't use deprecated members from same package
+- **empty_catches**: Don't use empty catch blocks
+- **empty_constructor_bodies**: Don't use empty constructor bodies
+- **exhaustive_cases**: Use exhaustive cases in switch statements
+- **file_names**: Use proper file names
+- **implementation_imports**: Don't use implementation imports
+- **implicit_call_tearoffs**: Use implicit call tearoffs
+- **implicit_reopen**: Use implicit reopen
+- **invalid_case_patterns**: Use valid case patterns
+- **join_return_with_assignment**: Join return with assignment when possible
+- **library_annotations**: Use library annotations
+- **library_names**: Use proper library names
+- **library_prefixes**: Use proper library prefixes
+- **library_private_types_in_public_api**: Don't expose private types in public API
+- **matching_super_parameters**: Match super parameters
+- **missing_code_block_language_in_doc_comment**: Specify language in doc comment code blocks
+- **missing_whitespace_between_adjacent_strings**: Add whitespace between adjacent strings
+- **no_leading_underscores_for_library_prefixes**: Don't use leading underscores for library prefixes
+- **no_leading_underscores_for_local_identifiers**: Don't use leading underscores for local identifiers
+- **no_logic_in_create_state**: Don't put logic in createState
+- **no_runtimeType_toString**: Don't use runtimeType.toString()
+- **no_wildcard_variable_uses**: Don't use wildcard variables
+- **non_constant_identifier_names**: Use non-constant identifier names when appropriate
+- **noop_primitive_operations**: Don't use no-op primitive operations
+- **null_check_on_nullable_type_parameter**: Don't null check nullable type parameters
+- **null_closures**: Don't use null closures
+- **only_throw_errors**: Only throw Error objects
+- **overridden_fields**: Don't override fields
+- **package_names**: Use proper package names
+- **package_prefixed_library_names**: Use package-prefixed library names
+- **prefer_adjacent_string_concatenation**: Use adjacent string concatenation
+- **prefer_asserts_in_initializer_lists**: Use asserts in initializer lists
+- **prefer_asserts_with_message**: Use asserts with messages
+- **prefer_collection_literals**: Use collection literals
+- **prefer_conditional_assignment**: Use conditional assignment
+- **prefer_constructors_over_static_methods**: Use constructors over static methods
+- **prefer_contains**: Use `contains` instead of `indexOf != -1`
+- **prefer_for_elements_to_map_fromIterable**: Use for elements instead of map.fromIterable
+- **prefer_function_declarations_over_variables**: Use function declarations over variables
+- **prefer_generic_function_type_aliases**: Use generic function type aliases
+- **prefer_if_null_operators**: Use if-null operators
+- **prefer_initializing_formals**: Use initializing formals
+- **prefer_inlined_adds**: Use inlined adds
+- **prefer_interpolation_to_compose_strings**: Use string interpolation
+- **prefer_is_not_operator**: Use `is!` operator
+- **prefer_mixin**: Use mixins over abstract classes
+- **prefer_null_aware_method_calls**: Use null-aware method calls
+- **prefer_null_aware_operators**: Use null-aware operators
+- **prefer_spread_collections**: Use spread collections
+- **prefer_void_to_null**: Use `void` instead of `null` for void functions
+- **provide_deprecation_message**: Provide deprecation messages
+- **secure_pubspec_urls**: Use secure URLs in pubspec
+- **sized_box_shrink_expand**: Use SizedBox.shrink/expand appropriately
+- **strict_top_level_inference**: Use strict top-level inference
+- **tighten_type_of_initializing_formals**: Tighten types of initializing formals
+- **type_annotate_public_apis**: Type annotate public APIs
+- **type_init_formals**: Use type initializing formals
+- **type_literal_in_constant_pattern**: Use type literals in constant patterns
+- **unawaited_futures**: Don't leave futures unawaited
+- **unintended_html_in_doc_comment**: Don't use unintended HTML in doc comments
+- **unnecessary_await_in_return**: Don't use unnecessary await in return
+- **unnecessary_brace_in_string_interps**: Don't use unnecessary braces in string interpolation
+- **unnecessary_const**: Don't use unnecessary const
+- **unnecessary_constructor_name**: Don't use unnecessary constructor names
+- **unnecessary_getters_setters**: Don't use unnecessary getters/setters
+- **unnecessary_lambdas**: Don't use unnecessary lambdas
+- **unnecessary_late**: Don't use unnecessary late
+- **unnecessary_library_directive**: Don't use unnecessary library directives
+- **unnecessary_library_name**: Don't use unnecessary library names
+- **unnecessary_new**: Don't use unnecessary new
+- **unnecessary_null_aware_assignments**: Don't use unnecessary null-aware assignments
+- **unnecessary_null_aware_operator_on_extension_on_nullable**: Don't use unnecessary null-aware operators
+- **unnecessary_null_checks**: Don't use unnecessary null checks
+- **unnecessary_null_in_if_null_operators**: Don't use unnecessary null in if-null operators
+- **unnecessary_nullable_for_final_variable_declarations**: Don't use unnecessary nullable for final variables
+- **unnecessary_overrides**: Don't use unnecessary overrides
+- **unnecessary_parenthesis**: Don't use unnecessary parentheses
+- **unnecessary_string_escapes**: Don't use unnecessary string escapes
+- **unnecessary_string_interpolations**: Don't use unnecessary string interpolation
+- **unnecessary_this**: Don't use unnecessary this
+- **unnecessary_to_list_in_spreads**: Don't use unnecessary toList in spreads
+- **unnecessary_underscores**: Don't use unnecessary underscores
+- **unreachable_from_main**: Don't use unreachable code from main
+- **use_build_context_synchronously**: Don't use BuildContext synchronously
+- **use_colored_box**: Use ColoredBox instead of Container with only color
+- **use_enums**: Use enums instead of constants
+- **use_full_hex_values_for_flutter_colors**: Use full hex values for Flutter colors
+- **use_function_type_syntax_for_parameters**: Use function type syntax for parameters
+- **use_is_even_rather_than_modulo**: Use isEven instead of modulo
+- **use_named_constants**: Use named constants
+- **use_raw_strings**: Use raw strings when appropriate
+- **use_string_buffers**: Use StringBuffer for string concatenation
+- **use_string_in_part_of_directives**: Use strings in part of directives
+- **use_super_parameters**: Use super parameters
+- **use_test_throws_matchers**: Use test throws matchers
+- **use_to_and_as_if_applicable**: Use to and as when applicable
+- **use_truncating_division**: Use truncating division
+
+### Excluded Files
+The following generated files are excluded from analysis:
+- `**/*.g.dart` - Generated files
+- `**/*.freezed.dart` - Freezed generated files
+- `**/*.mocks.dart` - Mockito generated files
+- `**/*.config.dart` - Configuration files
+- `**/*.gen.dart` - Generated files
+
+### Linting Compliance Requirements
+- **All code must pass `flutter analyze` without errors**
+- **Warnings should be addressed when possible**
+- **Generated files are automatically excluded**
+- **Test files must follow the same linting rules**
+- **Documentation must follow proper comment conventions**
+
+### Code Quality Enforcement
+- **Pre-commit hooks should run `flutter analyze`**
+- **CI/CD pipeline must pass analysis checks**
+- **Code reviews must verify linting compliance**
+- **New code must follow all established rules**
+- **Refactoring must maintain linting compliance**
+
+This cursor rules file provides a comprehensive guide for Flutter development following TDD methodology, Atomic Design principles, strict linting rules, and includes HTML examples for cross-platform development considerations. 

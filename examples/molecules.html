@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atomic Design - Molecules</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .search-bar {
+            @apply flex items-center space-x-2 p-3 border border-gray-300 rounded-lg focus-within:ring-2 focus-within:ring-blue-500 focus-within:border-transparent;
+        }
+        .search-input {
+            @apply flex-1 outline-none bg-transparent;
+        }
+        .search-button {
+            @apply px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 transition-colors duration-200;
+        }
+        .form-field {
+            @apply space-y-2;
+        }
+        .form-label {
+            @apply block text-sm font-medium text-gray-700;
+        }
+        .form-input {
+            @apply w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent;
+        }
+        .user-avatar {
+            @apply w-10 h-10 rounded-full bg-gray-300 flex items-center justify-center text-white font-semibold;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-4xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">Atomic Design - Molecules</h1>
+        
+        <!-- Search Bar (Flutter: SearchBar) -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Search Bar</h2>
+            <div class="max-w-md">
+                <div class="search-bar">
+                    <svg class="w-5 h-5 text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Search...">
+                    <button class="search-button">Search</button>
+                </div>
+            </div>
+            
+            <!-- Flutter Equivalent -->
+            <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                <h3 class="font-semibold text-sm text-gray-700 mb-2">Flutter Equivalent:</h3>
+                <pre class="text-xs text-gray-600"><code>class SearchBar extends StatelessWidget {
+  final TextEditingController controller;
+  final Function(String) onSearch;
+  
+  const SearchBar({
+    super.key,
+    required this.controller,
+    required this.onSearch,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: TextField(
+            controller: controller,
+            decoration: const InputDecoration(
+              hintText: 'Search...',
+              prefixIcon: Icon(Icons.search),
+            ),
+          ),
+        ),
+        CustomButton(
+          text: 'Search',
+          onPressed: () => onSearch(controller.text),
+        ),
+      ],
+    );
+  }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Form Field (Flutter: FormField) -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Form Field</h2>
+            <div class="max-w-md space-y-4">
+                <div class="form-field">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" placeholder="Enter your email">
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" placeholder="Enter your password">
+                </div>
+                <div class="form-field">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-input" placeholder="Confirm your password">
+                </div>
+            </div>
+            
+            <!-- Flutter Equivalent -->
+            <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                <h3 class="font-semibold text-sm text-gray-700 mb-2">Flutter Equivalent:</h3>
+                <pre class="text-xs text-gray-600"><code>class FormField extends StatelessWidget {
+  final String label;
+  final TextEditingController controller;
+  final String? hintText;
+  final bool isPassword;
+  
+  const FormField({
+    super.key,
+    required this.label,
+    required this.controller,
+    this.hintText,
+    this.isPassword = false,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label, style: TextStyle(fontWeight: FontWeight.w500)),
+        SizedBox(height: 8),
+        TextField(
+          controller: controller,
+          obscureText: isPassword,
+          decoration: InputDecoration(
+            hintText: hintText,
+            border: OutlineInputBorder(),
+          ),
+        ),
+      ],
+    );
+  }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- User Card (Flutter: UserCard) -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">User Card</h2>
+            <div class="max-w-sm">
+                <div class="bg-white rounded-lg shadow-md p-4 border border-gray-200">
+                    <div class="flex items-center space-x-3">
+                        <div class="user-avatar">JD</div>
+                        <div class="flex-1">
+                            <h3 class="text-lg font-semibold text-gray-800">John Doe</h3>
+                            <p class="text-gray-600 text-sm">Software Developer</p>
+                        </div>
+                        <button class="px-3 py-1 bg-blue-500 text-white text-sm rounded hover:bg-blue-600 transition-colors duration-200">
+                            Follow
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Flutter Equivalent -->
+            <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                <h3 class="font-semibold text-sm text-gray-700 mb-2">Flutter Equivalent:</h3>
+                <pre class="text-xs text-gray-600"><code>class UserCard extends StatelessWidget {
+  final User user;
+  final VoidCallback onFollow;
+  
+  const UserCard({
+    super.key,
+    required this.user,
+    required this.onFollow,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Row(
+          children: [
+            CircleAvatar(
+              child: Text(user.initials),
+            ),
+            SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(user.name, style: TextStyle(fontWeight: FontWeight.bold)),
+                  Text(user.title, style: TextStyle(color: Colors.grey)),
+                ],
+              ),
+            ),
+            CustomButton(
+              text: 'Follow',
+              onPressed: onFollow,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- Navigation Item (Flutter: NavigationItem) -->
+        <section class="mb-8">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Navigation Item</h2>
+            <div class="flex space-x-4">
+                <a href="#" class="flex items-center space-x-2 px-4 py-2 text-blue-600 bg-blue-50 rounded-lg">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/>
+                    </svg>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/>
+                    </svg>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors duration-200">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                        <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <span>Profile</span>
+                </a>
+            </div>
+            
+            <!-- Flutter Equivalent -->
+            <div class="mt-4 p-4 bg-gray-100 rounded-lg">
+                <h3 class="font-semibold text-sm text-gray-700 mb-2">Flutter Equivalent:</h3>
+                <pre class="text-xs text-gray-600"><code>class NavigationItem extends StatelessWidget {
+  final IconData icon;
+  final String label;
+  final bool isActive;
+  final VoidCallback onTap;
+  
+  const NavigationItem({
+    super.key,
+    required this.icon,
+    required this.label,
+    required this.isActive,
+    required this.onTap,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+        decoration: BoxDecoration(
+          color: isActive ? Colors.blue.withOpacity(0.1) : Colors.transparent,
+          borderRadius: BorderRadius.circular(8),
+        ),
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(icon, color: isActive ? Colors.blue : Colors.grey),
+            SizedBox(width: 8),
+            Text(label, style: TextStyle(
+              color: isActive ? Colors.blue : Colors.grey,
+            )),
+          ],
+        ),
+      ),
+    );
+  }
+}</code></pre>
+            </div>
+        </section>
+    </div>
+</body>
+</html> 

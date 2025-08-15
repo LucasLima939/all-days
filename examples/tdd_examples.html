@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDD Examples - Flutter & Web Testing</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .test-example {
+            @apply bg-white rounded-lg shadow-md p-6 border border-gray-200 mb-6;
+        }
+        .test-code {
+            @apply bg-gray-900 text-green-400 p-4 rounded-lg text-sm font-mono overflow-x-auto;
+        }
+        .phase-indicator {
+            @apply inline-block px-3 py-1 rounded-full text-xs font-semibold;
+        }
+        .phase-red { @apply bg-red-100 text-red-800; }
+        .phase-green { @apply bg-green-100 text-green-800; }
+        .phase-refactor { @apply bg-blue-100 text-blue-800; }
+    </style>
+</head>
+<body class="bg-gray-50 p-8">
+    <div class="max-w-6xl mx-auto">
+        <h1 class="text-3xl font-bold text-gray-900 mb-8">TDD Examples - Flutter & Web Testing</h1>
+        
+        <!-- TDD Overview -->
+        <section class="mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">TDD Methodology Overview</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-red-800 mb-2">1. Red Phase</h3>
+                    <p class="text-red-700">Write a failing test that describes the desired behavior</p>
+                </div>
+                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-green-800 mb-2">2. Green Phase</h3>
+                    <p class="text-green-700">Write minimal code to make the test pass</p>
+                </div>
+                <div class="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                    <h3 class="text-lg font-semibold text-blue-800 mb-2">3. Refactor Phase</h3>
+                    <p class="text-blue-700">Improve code while keeping tests green</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Custom Button TDD Example -->
+        <section class="test-example">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Custom Button TDD Example</h2>
+            
+            <!-- Red Phase -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">
+                    <span class="phase-indicator phase-red">Red Phase</span>
+                    Write failing test first
+                </h3>
+                <div class="test-code">
+<pre>// Flutter Test
+group('CustomButton', () {
+  testWidgets('should display button with text', (WidgetTester tester) async {
+    // Arrange
+    const buttonText = 'Click me';
+    
+    // Act
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CustomButton(
+          text: buttonText,
+          onPressed: () {},
+        ),
+      ),
+    );
+    
+    // Assert
+    expect(find.text(buttonText), findsOneWidget);
+    expect(find.byType(ElevatedButton), findsOneWidget);
+  });
+  
+  testWidgets('should call onPressed when tapped', (WidgetTester tester) async {
+    // Arrange
+    bool wasPressed = false;
+    
+    // Act
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CustomButton(
+          text: 'Click me',
+          onPressed: () => wasPressed = true,
+        ),
+      ),
+    );
+    
+    await tester.tap(find.byType(ElevatedButton));
+    
+    // Assert
+    expect(wasPressed, isTrue);
+  });
+});</pre>
+                </div>
+            </div>
+
+            <!-- Green Phase -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">
+                    <span class="phase-indicator phase-green">Green Phase</span>
+                    Write minimal implementation
+                </h3>
+                <div class="test-code">
+<pre>// Flutter Implementation
+class CustomButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+  
+  const CustomButton({
+    super.key,
+    required this.text,
+    this.onPressed,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: onPressed,
+      child: Text(text),
+    );
+  }
+}</pre>
+                </div>
+            </div>
+
+            <!-- Refactor Phase -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">
+                    <span class="phase-indicator phase-refactor">Refactor Phase</span>
+                    Improve implementation
+                </h3>
+                <div class="test-code">
+<pre>// Flutter Implementation (Refactored)
+class CustomButton extends StatelessWidget {
+  final String text;
+  final VoidCallback? onPressed;
+  final ButtonStyle? style;
+  final bool isLoading;
+  
+  const CustomButton({
+    super.key,
+    required this.text,
+    this.onPressed,
+    this.style,
+    this.isLoading = false,
+  });
+  
+  @override
+  Widget build(BuildContext context) {
+    return ElevatedButton(
+      onPressed: isLoading ? null : onPressed,
+      style: style,
+      child: isLoading 
+        ? SizedBox(
+            width: 16,
+            height: 16,
+            child: CircularProgressIndicator(strokeWidth: 2),
+          )
+        : Text(text),
+    );
+  }
+}</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Web Testing TDD Example -->
+        <section class="test-example">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Web Component TDD Example</h2>
+            
+            <!-- Red Phase -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">
+                    <span class="phase-indicator phase-red">Red Phase</span>
+                    Write failing test first
+                </h3>
+                <div class="test-code">
+<pre>// JavaScript Test (Jest + Testing Library)
+describe('CustomButton', () => {
+  test('should render button with text', () => {
+    // Arrange
+    const buttonText = 'Click me';
+    const onPress = jest.fn();
+    
+    // Act
+    render(&lt;CustomButton text={buttonText} onPress={onPress} /&gt;);
+    
+    // Assert
+    expect(screen.getByRole('button')).toBeInTheDocument();
+    expect(screen.getByText(buttonText)).toBeInTheDocument();
+  });
+  
+  test('should call onPress when clicked', () => {
+    // Arrange
+    const onPress = jest.fn();
+    
+    // Act
+    render(&lt;CustomButton text="Click me" onPress={onPress} /&gt;);
+    fireEvent.click(screen.getByRole('button'));
+    
+    // Assert
+    expect(onPress).toHaveBeenCalledTimes(1);
+  });
+  
+  test('should be disabled when loading', () => {
+    // Arrange
+    const onPress = jest.fn();
+    
+    // Act
+    render(&lt;CustomButton text="Click me" onPress={onPress} isLoading={true} /&gt;);
+    
+    // Assert
+    expect(screen.getByRole('button')).toBeDisabled();
+  });
+});</pre>
+                </div>
+            </div>
+
+            <!-- Green Phase -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">
+                    <span class="phase-indicator phase-green">Green Phase</span>
+                    Write minimal implementation
+                </h3>
+                <div class="test-code">
+<pre>// React Component Implementation
+const CustomButton = ({ text, onPress, isLoading = false }) => {
+  return (
+    &lt;button 
+      onClick={onPress}
+      disabled={isLoading}
+      className="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600 disabled:opacity-50"
+    &gt;
+      {isLoading ? 'Loading...' : text}
+    &lt;/button&gt;
+  );
+};</pre>
+                </div>
+            </div>
+
+            <!-- Refactor Phase -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">
+                    <span class="phase-indicator phase-refactor">Refactor Phase</span>
+                    Improve implementation
+                </h3>
+                <div class="test-code">
+<pre>// React Component Implementation (Refactored)
+const CustomButton = ({ 
+  text, 
+  onPress, 
+  isLoading = false, 
+  variant = 'primary',
+  size = 'medium' 
+}) => {
+  const baseClasses = "rounded-lg font-medium transition-colors duration-200";
+  const variantClasses = {
+    primary: "bg-blue-500 text-white hover:bg-blue-600",
+    secondary: "bg-gray-500 text-white hover:bg-gray-600",
+    outline: "border border-blue-500 text-blue-500 hover:bg-blue-50"
+  };
+  const sizeClasses = {
+    small: "px-3 py-1 text-sm",
+    medium: "px-4 py-2",
+    large: "px-6 py-3 text-lg"
+  };
+  
+  return (
+    &lt;button 
+      onClick={onPress}
+      disabled={isLoading}
+      className={`${baseClasses} ${variantClasses[variant]} ${sizeClasses[size]} disabled:opacity-50`}
+    &gt;
+      {isLoading ? (
+        &lt;div className="flex items-center space-x-2"&gt;
+          &lt;div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"&gt;&lt;/div&gt;
+          &lt;span&gt;Loading...&lt;/span&gt;
+        &lt;/div&gt;
+      ) : text}
+    &lt;/button&gt;
+  );
+};</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Integration Test Example -->
+        <section class="test-example">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Integration Test Example</h2>
+            
+            <!-- Flutter Integration Test -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">Flutter Integration Test</h3>
+                <div class="test-code">
+<pre>// integration_test/app_test.dart
+import 'package:flutter_test/flutter_test.dart';
+import 'package:integration_test/integration_test.dart';
+import 'package:my_app/main.dart' as app;
+
+void main() {
+  IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+
+  group('App Integration Test', () {
+    testWidgets('complete user registration flow', (tester) async {
+      // Arrange
+      app.main();
+      await tester.pumpAndSettle();
+      
+      // Act - Navigate to registration
+      await tester.tap(find.text('Sign Up'));
+      await tester.pumpAndSettle();
+      
+      // Fill form
+      await tester.enterText(find.byKey(Key('email_field')), 'test@example.com');
+      await tester.enterText(find.byKey(Key('password_field')), 'password123');
+      await tester.tap(find.byKey(Key('terms_checkbox')));
+      
+      // Submit form
+      await tester.tap(find.text('Create Account'));
+      await tester.pumpAndSettle();
+      
+      // Assert
+      expect(find.text('Welcome!'), findsOneWidget);
+      expect(find.text('test@example.com'), findsOneWidget);
+    });
+  });
+}</pre>
+                </div>
+            </div>
+
+            <!-- Web Integration Test -->
+            <div class="mb-6">
+                <h3 class="text-lg font-semibold text-gray-700 mb-2">Web Integration Test (Cypress)</h3>
+                <div class="test-code">
+<pre>// cypress/integration/registration.spec.js
+describe('User Registration', () => {
+  it('should complete registration flow', () => {
+    // Arrange
+    cy.visit('/register');
+    
+    // Act - Fill registration form
+    cy.get('[data-testid="email-input"]').type('test@example.com');
+    cy.get('[data-testid="password-input"]').type('password123');
+    cy.get('[data-testid="confirm-password-input"]').type('password123');
+    cy.get('[data-testid="terms-checkbox"]').check();
+    
+    // Submit form
+    cy.get('[data-testid="submit-button"]').click();
+    
+    // Assert
+    cy.url().should('include', '/dashboard');
+    cy.get('[data-testid="welcome-message"]').should('contain', 'Welcome!');
+    cy.get('[data-testid="user-email"]').should('contain', 'test@example.com');
+  });
+  
+  it('should show validation errors for invalid input', () => {
+    // Arrange
+    cy.visit('/register');
+    
+    // Act - Submit without filling form
+    cy.get('[data-testid="submit-button"]').click();
+    
+    // Assert
+    cy.get('[data-testid="email-error"]').should('contain', 'Email is required');
+    cy.get('[data-testid="password-error"]').should('contain', 'Password is required');
+  });
+});</pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- Test Coverage Example -->
+        <section class="test-example">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Test Coverage & Best Practices</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Flutter Test Coverage</h3>
+                    <div class="test-code">
+<pre># Run tests with coverage
+flutter test --coverage
+
+# Generate coverage report
+genhtml coverage/lcov.info -o coverage/html
+
+# Coverage targets in pubspec.yaml
+flutter_test:
+  coverage: true
+  min_coverage: 80.0
+
+# Test structure
+test/
+├── unit/
+│   ├── models/
+│   ├── repositories/
+│   └── usecases/
+├── widget/
+│   ├── atoms/
+│   ├── molecules/
+│   └── organisms/
+└── integration/
+    └── app_test.dart</pre>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Web Test Coverage</h3>
+                    <div class="test-code">
+<pre># Jest configuration
+module.exports = {
+  collectCoverageFrom: [
+    'src/**/*.{js,jsx,ts,tsx}',
+    '!src/**/*.d.ts',
+  ],
+  coverageThreshold: {
+    global: {
+      branches: 80,
+      functions: 80,
+      lines: 80,
+      statements: 80,
+    },
+  },
+  testEnvironment: 'jsdom',
+  setupFilesAfterEnv: ['&lt;rootDir&gt;/src/setupTests.js'],
+};
+
+# Test structure
+src/
+├── __tests__/
+│   ├── components/
+│   ├── hooks/
+│   └── utils/
+├── components/
+└── setupTests.js</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testing Guidelines -->
+        <section class="test-example">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Testing Guidelines</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Flutter Testing</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Write unit tests for all business logic</li>
+                        <li>Test widgets in isolation</li>
+                        <li>Use meaningful test descriptions</li>
+                        <li>Mock external dependencies</li>
+                        <li>Test error scenarios</li>
+                        <li>Use proper widget keys for testing</li>
+                        <li>Test accessibility features</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="text-lg font-semibold text-gray-700 mb-2">Web Testing</h3>
+                    <ul class="list-disc list-inside space-y-2 text-gray-700">
+                        <li>Test user interactions, not implementation</li>
+                        <li>Use semantic queries (getByRole, getByLabelText)</li>
+                        <li>Test accessibility with screen readers</li>
+                        <li>Mock API calls and external services</li>
+                        <li>Test responsive behavior</li>
+                        <li>Use data-testid for complex queries</li>
+                        <li>Test error boundaries and edge cases</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+</body>
+</html> 
